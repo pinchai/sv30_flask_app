@@ -1,0 +1,15 @@
+.env
+.DS_Store
+.idea/*
+.vscode
+.venv
+*.log
+*.tmp
+__pycache__/
+*.py[cod]
+*$py.class
+.idea/student_management.iml
+migrations/__pycache__/
+migrations/versions/__pycache__/
+instance/
+*.db

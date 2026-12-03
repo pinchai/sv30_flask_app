@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product List</title>
+</head>
+<style>
+    .table-wrapper {
+        overflow-x: auto; /* Enables horizontal scrolling on small screens */
+    }
+
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: system-ui, sans-serif;
+        font-size: 0.95rem;
+        text-align: left;
+    }
+
+    .styled-table thead tr {
+        background-color: #1e293b;
+        color: #ffffff;
+    }
+
+    .styled-table th,
+    .styled-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .styled-table tbody tr:nth-of-type(even) {
+        background-color: #f8fafc;
+    }
+
+    .styled-table tbody tr:hover {
+        background-color: #e2e8f0;
+    }
+</style>
+<body>
+<hr>
+<a href="/add-product">
+    <input type="button" value="Add +">
+</a>
+<hr>
+<center>
+    <div class="table-wrapper">
+        <table class="styled-table">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Cost</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in products %}
+                <tr>
+                    <td>{{ item['id'] }}</td>
+                    <td>{{ item['name'] }}</td>
+                    <td>{{ item['cost'] }}$</td>
+                    <td>{{ item['price'] }}$</td>
+                    <td>
+                        <input type="button" value="edit">
+                        <form method="post" action="/delete-product">
+                            <input type="hidden" value="{{ item['id'] }}" name="id">
+                            <input type="submit" value="delete">
+                        </form>
+
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</center>
+</body>
+</html>
